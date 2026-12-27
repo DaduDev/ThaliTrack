@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "ThaliTrack",
+    "slug": "thalitrack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "thalitrack",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.thalitrack.app"
+    },
+    "android": {
+      "package": "com.thalitrack.app",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

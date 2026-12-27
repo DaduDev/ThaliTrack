@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# SQLite database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+server/prisma/*.db
+server/prisma/*.db-*
+
+# Logs
+*.log
+server/logs/
+
+# Expo / React Native
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+android/
+ios/
+
+# Build output
+server/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
+# Local recordings
+Initial Recording/

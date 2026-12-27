@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String         @id @default(cuid())
+  email            String         @unique
+  passwordHash     String
+  onboarded        Boolean        @default(false)
+  name             String?
+  age              Int            @default(26)
+  sex              String         @default("male") // "male" | "female"
+  heightCm         Float          @default(170)
+  weightKg         Float          @default(68)
+  activityLevel    String         @default("light") // "sedentary" | "light" | "moderate" | "active"
+  goal             String         @default("maintain") // "lose" | "maintain" | "gain"
+  language         String         @default("en") // "en" | "hi" | "te"
+  healthConditions String         @default("[]") // JSON array of condition strings
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  sessions         Session[]
+  mealLogs         MealLog[]
+  savedMeals       SavedMeal[]
+  dailySummaries   DailySummary[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Food {
+  id               String          @id @default(cuid())
+  name             String          @unique
+  aliases          String          @default("[]") // JSON string[] of English/Hindi/Telugu aliases
+  unit             String          // default unit e.g. "katori", "piece", "cup", "glass", "tbsp"
+  gramsPerUnit     Float
+  calories         Float           // per 1 default unit
+  protein          Float           // grams per 1 default unit
+  carbs            Float           // grams per 1 default unit
+  fat              Float           // grams per 1 default unit
+  source           String          @default("unverified_sample") // "unverified_sample" | "verified" | "web_verified" | "user_custom"
+  sourceUrl        String?         // reference URL when source = "web_verified"
+  verificationNote String?         // concise LLM verification note grounded in web sources
+  createdByUserId  String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  mealLogItems     MealLogItem[]
+  savedMealItems   SavedMealItem[]
+}
+
+model MealLog {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      String        // YYYY-MM-DD (local date string)
+  meal      String        // "breakfast" | "lunch" | "dinner" | "snack"
+  rawText   String?
+  createdAt DateTime      @default(now())
+
+  items     MealLogItem[]
+
+  @@index([userId, date])
+}
+
+model MealLogItem {
+  id        String   @id @default(cuid())
+  mealLogId String
+  mealLog   MealLog  @relation(fields: [mealLogId], references: [id], onDelete: Cascade)
+  foodId    String
+  food      Food     @relation(fields: [foodId], references: [id])
+  foodName  String   // snapshot for display stability
+  quantity  Float
+  unit      String
+  grams     Float
+  calories  Float
+  protein   Float
+  carbs     Float
+  fat       Float
+  createdAt DateTime @default(now())
+}
+
+model SavedMeal {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  meal      String          @default("breakfast")
+  createdAt DateTime        @default(now())
+
+  items     SavedMealItem[]
+
+  @@index([userId])
+}
+
+model SavedMealItem {
+  id          String    @id @default(cuid())
+  savedMealId String
+  savedMeal   SavedMeal @relation(fields: [savedMealId], references: [id], onDelete: Cascade)
+  foodId      String
+  food        Food      @relation(fields: [foodId], references: [id])
+  quantity    Float
+  unit        String
+}
+
+model DailySummary {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date         String
+  language     String
+  totalsNote   String
+  whatWentWell String
+  suggestion   String
+  motivation   String
+  source       String   // "mock" | "sarvam-105b" | "fallback"
+  createdAt    DateTime @default(now())
+
+  @@unique([userId, date, language])
+}
+
+model LlmUsageLog {
+  id               String   @id @default(cuid())
+  userId           String?
+  endpoint         String   // "parse_food" | "verify_web_food" | "daily_summary"
+  model            String
+  isMock           Boolean  @default(false)
+  promptTokens     Int      @default(0)
+  completionTokens Int      @default(0)
+  totalTokens      Int      @default(0)
+  latencyMs        Int      @default(0)
+  success          Boolean  @default(true)
+  errorMessage     String?
+  createdAt        DateTime @default(now())
+}

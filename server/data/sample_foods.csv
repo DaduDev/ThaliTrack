@@ -1,0 +1,31 @@
+name,aliases,unit,grams_per_unit,calories,protein,carbs,fat,source
+"Whole Wheat Roti (Chapati)","roti|chapati|chappathi|phulka|रोटी|चपाती|फुल्का|రొట్టె|చపాతీ",piece,40,120,3.6,22,2.2,unverified_sample
+"Steamed White Rice","rice|chawal|bhat|cooked rice|steamed rice|चावल|भात|అన్నం|వైట్ రైస్|annam",katori,150,195,4,42,0.5,unverified_sample
+"Dal Tadka (Yellow Lentils)","dal|daal|dal tadka|toor dal|yellow dal|pappu|दाल|दाल तड़का|तुअर दाल|పప్పు|పప్పు తడ్కా",katori,150,165,8,20,5.5,unverified_sample
+"Idli","idli|idly|इडली|ఇడ్లీ",piece,50,58,2,12,0.4,unverified_sample
+"Plain Dosa","dosa|plain dosa|sadha dosa|डोसा|सादा डोसा|దోశ|దోస|సాదా దోశ",piece,100,168,4,29,4,unverified_sample
+"Masala Dosa","masala dosa|मसाला डोसा|మసాలా దోశ|మసాలా దోస",piece,160,310,6.5,45,11.5,unverified_sample
+"Poha","poha|kanda poha|beaten rice|avalakki|atukulu|पोहा|कांदा पोहा|అటుకులు|పోహా",katori,150,180,4,30,5,unverified_sample
+"Upma","upma|rava upma|suji upma|upittu|उपमा|रवा उपमा|ఉప్మా|రవ్వ ఉప్మా",katori,150,205,5,31,7,unverified_sample
+"Plain Paratha","paratha|plain paratha|parotta|पराठा|सादा पराठा|పరోటా|పరాటా",piece,65,205,4.5,27,8.5,unverified_sample
+"Aloo Paratha","aloo paratha|alu paratha|potato paratha|आलू पराठा|ఆలూ పరాటా",piece,120,290,6,38,12.5,unverified_sample
+"Paneer Bhurji","paneer bhurji|scrambled paneer|पनीर भुर्जी|పనీర్ బుర్జీ",katori,120,260,15,6,19.5,unverified_sample
+"Palak Paneer","palak paneer|spinach paneer|पालक पनीर|పాలక్ పనీర్",katori,150,220,12,10,15,unverified_sample
+"Chicken Curry","chicken curry|murgh curry|kodi kura|चिकन करी|मुर्ग करी|కోడి కూర|చికెన్ కర్రీ",katori,150,235,21,6,14,unverified_sample
+"Boiled Egg","egg|boiled egg|anda|guddu|अंडा|उबला अंडा|గుడ్డు|ఉడకబెట్టిన గుడ్డు",piece,50,78,6.3,0.6,5.3,unverified_sample
+"Egg Omelette (2 eggs)","omelette|omlette|egg omelette|anda omelette|आमलेट|ऑमलेट|ఆమ్లెట్|గుడ్డు ఆమ్లెట్",serving,110,210,13,2,16.5,unverified_sample
+"Plain Curd (Dahi)","curd|dahi|yogurt|yoghurt|perugu|दही|పెరుగు|కర్డ్",katori,150,92,4.8,6.8,4.8,unverified_sample
+"Toned Milk","milk|toned milk|doodh|paalu|दूध|పాలు",glass,250,150,7.5,12,7.5,unverified_sample
+"Masala Chai","chai|tea|masala chai|milk tea|chaha|चाय|मसाला चाय|టీ|చాయ్",cup,150,80,2.5,11,2.8,unverified_sample
+"Black Coffee","black coffee|coffee no milk|americano|ब्लैक कॉफी|బ్లాక్ కాఫీ",cup,200,5,0.2,0.5,0,unverified_sample
+"South Indian Filter Coffee","filter coffee|kaapi|coffee|कॉफी|फ़िल्टर कॉफी|కాఫీ|ఫిల్టర్ కాఫీ",cup,150,95,3,13,3.5,unverified_sample
+"Rajma Curry","rajma|rajma masala|kidney beans curry|राजमा|రాజ్మా",katori,150,190,8.5,27,5,unverified_sample
+"Chole (Chickpea Curry)","chole|chana masala|chickpea curry|छोले|चना मसाला|శనగల కూర|చోలే",katori,150,210,9,29,6.5,unverified_sample
+"Sambar","sambar|sambhar|सांभर|సాంబార్",katori,150,115,4.5,16,3.5,unverified_sample
+"Moong Dal Khichdi","khichdi|kichdi|moong dal khichdi|dal khichdi|खिचड़ी|मूंग दाल खिचड़ी|కిచిడీ",katori,180,210,8,33,5,unverified_sample
+"Pesarattu","pesarattu|moong dal dosa|पेसरट्टू|పెసరట్టు",piece,110,165,8,24,4,unverified_sample
+"Ragi Mudde","ragi mudde|ragi ball|ragi sangati|finger millet ball|रागी मुड्डे|రాగి సంగటి|రాగి ముద్ద",piece,150,185,4,38,1.2,unverified_sample
+"Banana","banana|kela|arati pandu|केला|అరటిపండు|అరటి",piece,100,95,1.1,23,0.3,unverified_sample
+"Apple","apple|seb|apple fruit|सेब|ఆపిల్",piece,150,78,0.4,21,0.3,unverified_sample
+"Roasted Chana","roasted chana|bhuna chana|putnala pappu|भुना चना|వేయించిన శనగలు|పుట్నాల పప్పు",katori,40,145,8.5,23,2,unverified_sample
+"Roasted Peanuts","peanuts|groundnuts|moongfali|pallilu|verusenaga|मूंगफली|పల్లీలు|వేరుశనగ",katori,35,205,9,6,17,unverified_sample
